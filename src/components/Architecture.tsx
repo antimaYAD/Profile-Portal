@@ -1,6 +1,6 @@
 "use client";
 
-import { Shield, Lock, Zap, Database, Cloud } from "lucide-react";
+import { Shield, Lock, Zap, Database, Cloud, BookOpen } from "lucide-react";
 
 const layers = [
   {
@@ -37,40 +37,37 @@ const layers = [
 
 export default function Architecture() {
   return (
-    <section id="architecture" className="relative py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 mb-3">
-            Architecture
-          </h2>
-          <p className="text-zinc-400 max-w-xl">
+    <section id="architecture" className="border-b border-border-muted">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <div className="flex items-center gap-2 mb-4">
+          <BookOpen className="w-4 h-4 text-fg-subtle" />
+          <h2 className="text-sm font-semibold text-fg">README.md</h2>
+        </div>
+        <div className="gh-card p-6">
+          <h3 className="text-base font-semibold text-fg mb-1">Architecture</h3>
+          <p className="text-sm text-fg-muted mb-6">
             System design showing the request lifecycle from API to cloud infrastructure.
           </p>
-        </div>
 
-        <div className="space-y-0">
-          {layers.map((layer, i) => (
-            <div key={i}>
-              <div className="flex items-center gap-4 py-4 border-t border-zinc-800/50">
-                <layer.icon className="w-5 h-5 text-zinc-500 flex-shrink-0" />
-                <div className="flex-grow">
-                  <h3 className="text-sm font-medium text-zinc-200">{layer.name}</h3>
-                  <p className="text-sm text-zinc-500 mt-0.5">{layer.desc}</p>
-                </div>
-                <div className="hidden sm:flex flex-wrap gap-2 justify-end">
-                  {layer.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2 py-1 rounded-md bg-charcoal-800/40 text-zinc-500 border border-zinc-800/60"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+          <div className="space-y-0">
+            {layers.map((layer, i) => (
+              <div key={i}>
+                <div className="flex items-center gap-3 py-3 border-t border-border-muted">
+                  <layer.icon className="w-4 h-4 text-fg-subtle flex-shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-sm font-medium text-fg">{layer.name}</h4>
+                    <p className="text-xs text-fg-muted mt-0.5">{layer.desc}</p>
+                  </div>
+                  <div className="hidden sm:flex flex-wrap gap-1.5 justify-end">
+                    {layer.tags.map((tag) => (
+                      <span key={tag} className="topic-tag">{tag}</span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-          <div className="border-t border-zinc-800/50" />
+            ))}
+            <div className="border-t border-border-muted" />
+          </div>
         </div>
       </div>
     </section>

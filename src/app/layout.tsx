@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "Backend Engineer | Scalable Systems & API Engineering",
+  title: "antimaYAD (Antima Yadav) · Backend Engineer",
   description:
-    "Python Backend Developer specializing in Django, FastAPI, Microservices, PostgreSQL, AWS and Cloud Infrastructure.",
+    "Python backend developer specializing in Django, FastAPI, microservices, PostgreSQL, and AWS infrastructure.",
 };
 
 export default function RootLayout({

@@ -32,32 +32,20 @@ const categories = [
 
 export default function TechStack() {
   return (
-    <section id="tech-stack" className="relative py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 mb-3">
-            Tech stack
-          </h2>
-          <p className="text-zinc-400 max-w-xl">
-            Tools I use to build, deploy, and maintain backend systems.
-          </p>
-        </div>
+    <section id="tech-stack" className="border-b border-border-muted">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <h2 className="text-sm font-semibold text-fg mb-4">Tech stack</h2>
 
-        <div className="space-y-8">
+        <div className="space-y-4">
           {categories.map((cat) => (
-            <div key={cat.title} className="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
-              <div className="flex items-center gap-2 md:w-48 flex-shrink-0">
-                <cat.icon className="w-4 h-4 text-zinc-500" />
-                <h3 className="text-sm font-medium text-zinc-300">{cat.title}</h3>
+            <div key={cat.title} className="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6">
+              <div className="flex items-center gap-2 sm:w-40 flex-shrink-0">
+                <cat.icon className="w-4 h-4 text-fg-subtle" />
+                <h3 className="text-sm font-medium text-fg">{cat.title}</h3>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {cat.items.map((item) => (
-                  <span
-                    key={item}
-                    className="px-3 py-1.5 rounded-lg bg-charcoal-800/40 border border-zinc-800/60 text-sm text-zinc-400 hover:border-zinc-700 hover:text-zinc-200 transition-colors"
-                  >
-                    {item}
-                  </span>
+                  <span key={item} className="topic-tag">{item}</span>
                 ))}
               </div>
             </div>

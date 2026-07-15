@@ -21,19 +21,15 @@ const principles = [
 
 export default function Principles() {
   return (
-    <section className="relative py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 mb-3">
-            How I work
-          </h2>
-        </div>
+    <section className="border-b border-border-muted">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <h2 className="text-sm font-semibold text-fg mb-4">How I work</h2>
 
-        <div className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
+        <div className="grid sm:grid-cols-2 gap-3">
           {principles.map((p) => (
-            <div key={p.title}>
-              <h3 className="text-base font-semibold text-zinc-200 mb-1.5">{p.title}</h3>
-              <p className="text-sm text-zinc-500 leading-relaxed">{p.desc}</p>
+            <div key={p.title} className="gh-card p-4">
+              <h3 className="text-sm font-semibold text-fg mb-1">{p.title}</h3>
+              <p className="text-xs text-fg-muted leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>

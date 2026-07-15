@@ -10,7 +10,7 @@ import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-charcoal-950">
+    <main className="relative min-h-screen bg-canvas">
       <Navbar />
       <Hero />
       <Architecture />

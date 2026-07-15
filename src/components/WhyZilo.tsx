@@ -1,38 +1,48 @@
 "use client";
 
-const skills = [
-  "Backend engineering",
-  "REST APIs",
-  "Microservices",
-  "PostgreSQL / MongoDB",
-  "AWS",
-  "Docker",
-  "CI/CD",
-  "Debugging production issues",
-  "Team collaboration",
+const groups = [
+  {
+    title: "Ship production systems",
+    desc: "Design, build, and deploy backend services that handle real traffic at scale.",
+    skills: ["REST APIs", "Microservices", "Async Processing"],
+  },
+  {
+    title: "Own the infrastructure",
+    desc: "Containerize, deploy, and monitor services on cloud infrastructure.",
+    skills: ["AWS", "Docker", "CI/CD"],
+  },
+  {
+    title: "Solve hard problems",
+    desc: "Debug production issues, optimize queries, and reduce latency under pressure.",
+    skills: ["PostgreSQL", "MongoDB", "Redis"],
+  },
+  {
+    title: "Work with the team",
+    desc: "Communicate clearly, review code, and collaborate across frontend and product.",
+    skills: ["Git", "Code Review", "Team Collaboration"],
+  },
 ];
 
 export default function WhyZilo() {
   return (
-    <section className="relative py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 mb-3">
-            Why ZILO
-          </h2>
-          <p className="text-zinc-400 max-w-xl">
-            Skills that align with ZILO's high-velocity commerce and engineering culture.
-          </p>
-        </div>
+    <section className="border-b border-border-muted">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <h2 className="text-sm font-semibold text-fg mb-1">What I bring</h2>
+        <p className="text-xs text-fg-muted mb-4">
+          I don't just write code — I ship systems that stay up under real load.
+        </p>
 
-        <div className="flex flex-wrap gap-2.5">
-          {skills.map((skill) => (
-            <span
-              key={skill}
-              className="px-4 py-2 rounded-lg bg-charcoal-800/40 border border-zinc-800/60 text-sm text-zinc-300"
-            >
-              {skill}
-            </span>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {groups.map((group) => (
+            <div key={group.title} className="gh-card p-4">
+              <h3 className="text-sm font-semibold text-fg mb-1.5">{group.title}</h3>
+              <p className="text-xs text-fg-muted leading-relaxed mb-3">{group.desc}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {group.skills.map((skill) => (
+                  <span key={skill} className="topic-tag">{skill}</span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

@@ -1,90 +1,72 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Github } from "lucide-react";
 
 const navLinks = [
   { label: "Architecture", href: "#architecture" },
-  { label: "Tech Stack", href: "#tech-stack" },
+  { label: "Tech stack", href: "#tech-stack" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setMobileOpen(false);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <motion.nav
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-charcoal-950/80 backdrop-blur-md border-b border-zinc-800/50"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-electric-blue to-electric-purple flex items-center justify-center">
-            <span className="text-white font-bold text-sm">AY</span>
-          </div>
-          <span className="font-bold text-lg text-zinc-100">Antima Yadav</span>
+    <nav className="sticky top-0 z-50 bg-canvas-subtle border-b border-border">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <a href="#" className="flex items-center gap-2 text-fg font-semibold text-sm">
+          <Github className="w-5 h-5 text-fg" />
+          <span className="text-accent-fg">antimaYAD</span>
+          <span className="text-fg-subtle font-normal">/</span>
+          <span className="text-fg font-normal">portfolio</span>
         </a>
 
-        {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-4">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-zinc-400 hover:text-white transition-colors"
+              className="text-sm text-fg-muted hover:text-accent-fg transition-colors"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* Mobile toggle */}
         <button
-          className="md:hidden text-zinc-400"
+          className="md:hidden text-fg-muted"
           onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
       {mobileOpen && (
-        <motion.div
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          className="md:hidden bg-charcoal-950/95 backdrop-blur-md border-b border-zinc-800/50"
-        >
-          <div className="px-6 py-4 space-y-3">
+        <div className="md:hidden bg-canvas-subtle border-b border-border">
+          <div className="px-6 py-3 space-y-2">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="block text-sm text-zinc-400 hover:text-white transition-colors"
+                className="block text-sm text-fg-muted hover:text-accent-fg transition-colors py-1.5"
               >
                 {link.label}
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
-    </motion.nav>
+    </nav>
   );
 }

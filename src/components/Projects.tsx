@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { BookOpen, Star } from "lucide-react";
 
 const projects = [
   {
     title: "StackLogix Analytics Platform",
+    repo: "stacklogix-analytics",
     stack: ["FastAPI", "PostgreSQL", "Redis", "AWS"],
     highlights: [
       "Supported 100K+ SKUs",
@@ -15,6 +16,7 @@ const projects = [
   },
   {
     title: "Samuel Backend System",
+    repo: "samuel-backend",
     stack: ["Django", "Celery", "AWS S3", "PostgreSQL"],
     highlights: [
       "Multi-tenant SaaS backend",
@@ -25,6 +27,7 @@ const projects = [
   },
   {
     title: "AI Health Assistant",
+    repo: "ai-health-assistant",
     stack: ["FastAPI", "MongoDB", "NLP"],
     highlights: [
       "AI-powered backend APIs",
@@ -36,52 +39,43 @@ const projects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-zinc-100 mb-3">
-            Projects
-          </h2>
-          <p className="text-zinc-400 max-w-xl">
-            Backend systems I've designed, built, and deployed.
-          </p>
-        </div>
+    <section id="projects" className="border-b border-border-muted">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+        <h2 className="text-sm font-semibold text-fg mb-4">Repositories</h2>
 
-        <div className="space-y-6">
-          {projects.map((project, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="rounded-xl border border-zinc-800/60 bg-charcoal-900/30 p-6"
-            >
-              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                <h3 className="text-lg font-semibold text-zinc-100">
-                  {project.title}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs px-2.5 py-1 rounded-md bg-charcoal-800/50 text-zinc-400 border border-zinc-800/60"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+        <div className="space-y-3">
+          {projects.map((project) => (
+            <div key={project.repo} className="gh-card p-4">
+              <div className="flex items-start justify-between gap-3 mb-2">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-fg-subtle" />
+                  <a className="text-sm font-semibold text-accent-fg hover:underline cursor-pointer">
+                    antimaYAD/{project.repo}
+                  </a>
                 </div>
+                <span className="inline-flex items-center gap-1 text-xs text-fg-muted">
+                  <Star className="w-3 h-3" />
+                  Public
+                </span>
               </div>
 
-              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+              <p className="text-sm text-fg mb-3">{project.title}</p>
+
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-1 mb-3">
                 {project.highlights.map((hl, j) => (
-                  <li key={j} className="flex items-start gap-2 text-sm text-zinc-400">
-                    <span className="text-zinc-600 mt-1">•</span>
+                  <li key={j} className="flex items-start gap-1.5 text-xs text-fg-muted">
+                    <span className="text-fg-subtle mt-0.5">•</span>
                     {hl}
                   </li>
                 ))}
               </ul>
-            </motion.div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {project.stack.map((tech) => (
+                  <span key={tech} className="topic-tag">{tech}</span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>
